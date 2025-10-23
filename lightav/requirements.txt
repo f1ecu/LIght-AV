@@ -1,0 +1,15 @@
+# Core
+psutil>=5.9.0
+watchdog>=4.0.0
+
+# GUI (PyQt5 with fallback to Tkinter in stdlib)
+PyQt5>=5.15.0; platform_system != "Darwin" or platform_machine != "arm64"
+# On some Linux minimal images, tcl/tk system libs may be needed for Tkinter
+
+# AI inference backends (optional)
+onnxruntime>=1.17.0; platform_machine != "arm64" or platform_system != "Darwin"
+# For Raspberry Pi/smaller devices, lighter tflite runtime may be used
+# tflite-runtime is platform-specific and often installed via wheels; left optional
+
+# Dev
+numpy>=1.24.0
